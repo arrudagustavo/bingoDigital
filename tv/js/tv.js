@@ -95,7 +95,7 @@ function renderTV() {
     closedRounds.forEach(round => {
         const slice = drawn.slice(startIndex, round.endIndex + 1);
         slices.push({
-            name: round.name,
+            name: round.name || 'RODADA ' + (slices.length + 1),
             numbers: slice
         });
         startIndex = round.endIndex + 1;

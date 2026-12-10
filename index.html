@@ -3,222 +3,77 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Admin - BINGOLÃO</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BINGOLÃO</title>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#0a1020">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="stylesheet" href="shared/css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <style>
+        .portal-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+        }
 
-    <!-- CSS do Cropper (Ferramenta de Recorte) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+        .portal-title {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
 
-    <!-- CSS Global -->
-    <link rel="stylesheet" href="../shared/css/style.css?v=4">
-    <!-- CSS do Controle -->
-    <link rel="stylesheet" href="css/admin.css?v=4">
-    <link rel="manifest" href="../manifest.json">
+        .portal-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .portal-card {
+            background-color: var(--panel-bg);
+            padding: 3rem;
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--text-color);
+            border: 2px solid var(--border-color);
+            transition: border-color 0.2s, transform 0.2s;
+            width: 250px;
+        }
+
+        .portal-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .portal-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .portal-card p {
+            color: var(--muted-color);
+            font-size: 0.9rem;
+        }
+    </style>
 </head>
 
-<body class="admin">
-    <!-- ================= BARRA SUPERIOR ================= -->
-    <header class="appbar">
-        <a href="../index.html" class="appbar__back" aria-label="Voltar ao menu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <path d="M15 18l-6-6 6-6" />
-            </svg>
-        </a>
-        <div class="appbar__titles">
-            <span class="appbar__kicker">Bingolão</span>
-            <h1 class="appbar__title">Controle</h1>
-        </div>
-    </header>
-
-    <div class="app-shell">
-        <main class="app-main">
-
-            <!-- ================= RODADA ATUAL ================= -->
-            <section class="card card--round">
-                <div class="card__head">
-                    <span class="eyebrow">Rodada atual</span>
-                    <svg class="card__pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 20h9" />
-                        <path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z" />
-                    </svg>
-                </div>
-                <input type="text" id="admin-round-name" class="round-input" value="" placeholder="Ex: QUINA"
-                    autocomplete="off" maxlength="42" aria-label="Nome da rodada">
-            </section>
-
-            <!-- ================= ÚLTIMO NÚMERO ================= -->
-            <section class="card card--hero">
-                <span class="eyebrow">Último número</span>
-                <div class="hero-number" id="admin-last-number">--</div>
-                <div class="hero-meta" id="admin-count">0 sorteados no total</div>
-            </section>
-
-            <!-- ================= NÚMERO MANUAL ================= -->
-            <div class="manual-row">
-                <input type="number" id="input-manual" class="manual-input" placeholder="Nº" inputmode="numeric"
-                    autocomplete="off" aria-label="Número sorteado manualmente">
-                <button class="btn btn-manual" id="btn-draw-manual">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-                        stroke-linecap="round" aria-hidden="true">
-                        <path d="M12 5v14M5 12h14" />
-                    </svg>
-                    Registrar manual
-                </button>
-            </div>
-
-            <!-- ================= VERIFICAR CARTELA ================= -->
-            <button class="btn action-card" id="btn-trigger-ocr">
-                <span class="action-card__icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M3 8.5A2.5 2.5 0 015.5 6h1.9l1.1-1.6h5l1.1 1.6h1.9A2.5 2.5 0 0119 8.5v9A2.5 2.5 0 0116.5 20h-11A2.5 2.5 0 013 17.5z" />
-                        <circle cx="11" cy="13" r="3.4" />
-                    </svg>
-                </span>
-                <span class="action-card__text">
-                    <strong>Verificar cartela</strong>
-                    <small>Fotografe a cartela para conferir</small>
-                </span>
-                <svg class="action-card__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M9 6l6 6-6 6" />
-                </svg>
-            </button>
-            <input type="file" id="ocr-file-input" accept="image/*" hidden>
-
-            <!-- ================= NÚMEROS SORTEADOS ================= -->
-            <section class="block">
-                <div class="block__head">
-                    <h2>Números sorteados</h2>
-                    <span class="block__hint">toque para corrigir</span>
-                </div>
-                <div class="history-grid" id="admin-history"></div>
-                <button class="btn btn-outline" id="btn-close-round">Fechar rodada</button>
-            </section>
-
-            <!-- ================= RODADAS ANTERIORES ================= -->
-            <section class="block">
-                <div class="block__head">
-                    <h2>Rodadas anteriores</h2>
-                </div>
-                <div class="rounds-list" id="admin-closed-rounds">
-                    <div class="rounds-empty">Nenhuma rodada fechada</div>
-                </div>
-            </section>
-
-            <!-- ================= NOVA SÉRIE ================= -->
-            <button class="btn btn-series" id="btn-new-series">Iniciar nova série</button>
-
-            <!-- ================= AJUSTES (COLAPSÁVEL) ================= -->
-            <details class="settings">
-                <summary>
-                    <span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="settings__gear">
-                            <circle cx="12" cy="12" r="3" />
-                            <path
-                                d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1A1.7 1.7 0 004.6 9a1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" />
-                        </svg>
-                        Ajustes do jogo
-                    </span>
-                    <svg class="settings__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M6 9l6 6 6-6" />
-                    </svg>
-                </summary>
-                <div class="settings__body">
-                    <div class="range-row">
-                        <label class="range-field">
-                            <span>Mínimo</span>
-                            <input type="number" id="input-range-min" inputmode="numeric">
-                        </label>
-                        <label class="range-field">
-                            <span>Máximo</span>
-                            <input type="number" id="input-range-max" inputmode="numeric">
-                        </label>
-                        <button class="btn btn-save" id="btn-save-range">Salvar</button>
-                    </div>
-                    <div class="backup-row">
-                        <button class="btn btn-ghost" id="btn-export">Exportar backup</button>
-                        <label class="btn btn-ghost" for="input-import">Importar backup</label>
-                        <input type="file" id="input-import" accept=".json" hidden>
-                    </div>
-                </div>
-            </details>
-
-        </main>
-
-        <!-- ================= BARRA DE AÇÃO FIXA ================= -->
-        <div class="action-dock">
-            <button class="btn btn-undo" id="btn-undo" aria-label="Desfazer última ação" title="Desfazer última ação">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                    stroke-linejoin="round" aria-hidden="true">
-                    <path d="M3 10h9a5 5 0 015 5v2" />
-                    <path d="M7 6l-4 4 4 4" />
-                </svg>
-            </button>
-            <button class="btn btn-draw" id="btn-draw">Sortear</button>
+<body>
+    <div class="portal-container">
+        <h1 class="portal-title">🎲 BINGOLÃO</h1>
+        <div class="portal-links">
+            <a href="admin/index.html" class="portal-card" target="_blank">
+                <h2>📱 Painel Admin</h2>
+                <p>Controle o sorteio e gerencie as rodadas.</p>
+            </a>
+            <a href="tv/index.html" class="portal-card" target="_blank">
+                <h2>📺 Tela da TV</h2>
+                <p>Abra na TV para exibição ao público.</p>
+            </a>
         </div>
     </div>
-
-    <!-- MODAIS DO SISTEMA -->
-    <div id="custom-modal-overlay" class="modal-overlay">
-        <div class="modal-content" id="modal-content-container"></div>
-    </div>
-
-    <!-- MODAL 1: CROP DA CARTELA -->
-    <div id="modal-ocr-crop" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal__head">
-                <h3>Ajuste o recorte</h3>
-                <p>Deixe apenas a grade dos números visível.</p>
-            </div>
-            <div class="crop-container">
-                <img id="ocr-crop-image" src="" alt="">
-            </div>
-            <div class="modal-buttons">
-                <button class="btn" id="btn-cancel-crop">Cancelar</button>
-                <button class="btn btn-primary" id="btn-process-crop">Ler números</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL 2: CONFERÊNCIA DE CARTELA -->
-    <div id="modal-ocr-review" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal__head">
-                <h3>Conferência</h3>
-                <p>Ajuste os números se precisar e confira.</p>
-            </div>
-
-            <div id="ocr-loading-status" class="ocr-loading" style="display: none;">Lendo imagem... aguarde.</div>
-
-            <div class="ocr-cartela-grid" id="ocr-inputs-container"></div>
-
-            <div id="ocr-match-results" class="match-round-list" style="display: none;"></div>
-
-            <div class="modal-buttons">
-                <button class="btn" id="btn-cancel-review">Cancelar</button>
-                <button class="btn btn-primary" id="btn-submit-tv">Conferir</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- SCRIPTS EXTERNOS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/4.1.1/tesseract.min.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-
-    <!-- SCRIPTS LOCAIS -->
-    <script src="../shared/js/state.js"></script>
-    <script src="js/admin.js"></script>
 </body>
 
 </html>

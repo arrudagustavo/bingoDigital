@@ -103,6 +103,7 @@ if (!window.__ADMIN_JS_LOADED__) {
             const lastNumber = drawn.length > 0 ? drawn[drawn.length - 1] : null;
 
             lastNumberEl.textContent = lastNumber !== null ? lastNumber.toString().padStart(2, '0') : '--';
+            lastNumberEl.classList.toggle('empty', lastNumber === null);
             countEl.textContent = `${drawn.length} sorteados no total`;
 
             historyGrid.innerHTML = '';
@@ -170,7 +171,7 @@ if (!window.__ADMIN_JS_LOADED__) {
                     const div = document.createElement('div');
                     div.className = 'closed-round-item';
                     div.innerHTML = `
-                        <div><strong>${r.name}</strong> <span style="color:var(--muted-color); font-size:0.85rem;">(${totalInRound} Nº.)</span></div>
+                        <div><strong>${r.name || 'RODADA ' + (rIndex + 1)}</strong> <span style="color:var(--muted-color); font-size:0.85rem;">(${totalInRound} Nº.)</span></div>
                         <div style="display: flex; gap: 0.5rem;">
                             <button class="btn btn-edit-round" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" data-index="${rIndex}">Editar</button>
                             <button class="btn btn-reopen-round" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" data-index="${rIndex}">Reabrir</button>
@@ -239,6 +240,7 @@ if (!window.__ADMIN_JS_LOADED__) {
             pushHistory(state);
             state.drawnNumbers.push(available[Math.floor(Math.random() * available.length)]);
             saveState(state);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
         btnDrawManual.addEventListener('click', async () => {
@@ -253,6 +255,7 @@ if (!window.__ADMIN_JS_LOADED__) {
             state.drawnNumbers.push(num);
             saveState(state);
             inputManual.value = '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
         inputManual.addEventListener('keypress', (e) => { if (e.key === 'Enter') btnDrawManual.click(); });
@@ -270,6 +273,19 @@ if (!window.__ADMIN_JS_LOADED__) {
             pushHistory(state);
             activeRound.endIndex = state.drawnNumbers.length - 1;
             activeRound.status = 'finished';
+
+            // Avisa a TV (overlay "Rodada Encerrada") — antes esse evento nunca era emitido
+            const closedName = activeRound.name || `RODADA ${state.rounds.length}`;
+            const closedCount = state.drawnNumbers.length - startIndex;
+            state.uiEvents = state.uiEvents || [];
+            state.uiEvents.push({
+                type: 'round_closed',
+                roundName: closedName,
+                count: closedCount,
+                timestamp: Date.now()
+            });
+            if (state.uiEvents.length > 20) state.uiEvents.shift();
+
             state.rounds.push({ name: '', endIndex: null, status: 'active' });
             saveState(state);
 

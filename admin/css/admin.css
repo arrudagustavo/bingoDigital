@@ -1,0 +1,1122 @@
+/* ==========================================================================
+   admin/css/admin.css
+   Layout mobile-first do Painel de Controle (Bingolão)
+   Alvo principal: iPhone 16 Pro Max (440 x 956 css px) e demais celulares.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&display=swap');
+
+/* --------------------------------------------------------------------------
+   1. TOKENS (sobrescrevem o base compartilhado apenas nesta tela)
+   -------------------------------------------------------------------------- */
+body.admin {
+    --bg-color: #0a1020;
+    --panel-bg: #131d30;
+    --surface-2: #1a263c;
+    --border-color: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(148, 163, 184, 0.28);
+    --text-color: #f4f8fd;
+    --muted-color: #93a4ba;
+    --primary-color: #10b981;
+    --primary-dark: #059669;
+    --accent-soft: rgba(16, 185, 129, 0.12);
+    --warn: #f0b357;
+
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body.admin.no-scroll {
+    overflow: hidden !important;
+    touch-action: none;
+}
+
+body.admin * {
+    -webkit-tap-highlight-color: transparent;
+}
+
+body.admin input[type=number]::-webkit-outer-spin-button,
+body.admin input[type=number]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+body.admin input[type=number] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+body.admin input[type=number]::placeholder {
+    color: rgba(147, 164, 186, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   2. ESTRUTURA
+   -------------------------------------------------------------------------- */
+.app-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.app-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px 8px;
+}
+
+/* --- Barra superior --- */
+.appbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+    background: rgba(10, 16, 32, 0.82);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.appbar__back {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    border-radius: 12px;
+    background: rgba(148, 163, 184, 0.08);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    transition: transform 0.12s ease, background 0.2s ease;
+}
+
+.appbar__back:active {
+    transform: scale(0.92);
+    background: rgba(148, 163, 184, 0.16);
+}
+
+.appbar__back svg {
+    width: 19px;
+    height: 19px;
+}
+
+.appbar__titles {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+    gap: 3px;
+}
+
+.appbar__kicker {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--primary-color);
+}
+
+.appbar__title {
+    font-family: 'Inter Tight', 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   3. TIPOGRAFIA UTILITÁRIA
+   -------------------------------------------------------------------------- */
+.eyebrow {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted-color);
+}
+
+/* --------------------------------------------------------------------------
+   4. CARD DA RODADA
+   -------------------------------------------------------------------------- */
+.card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+}
+
+.card--round {
+    padding: 12px 16px 14px;
+}
+
+.card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2px;
+}
+
+.card__pen {
+    width: 15px;
+    height: 15px;
+    color: var(--muted-color);
+    opacity: 0.55;
+}
+
+.round-input {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    outline: none;
+    padding: 2px 0 0;
+    font-family: 'Inter Tight', 'Inter', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    text-transform: uppercase;
+    color: var(--text-color);
+}
+
+.round-input::placeholder {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: rgba(147, 164, 186, 0.42);
+}
+
+/* --------------------------------------------------------------------------
+   5. HERO — ÚLTIMO NÚMERO
+   -------------------------------------------------------------------------- */
+.card--hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 18px 16px 20px;
+    text-align: center;
+    overflow: hidden;
+    background:
+        radial-gradient(115% 90% at 50% -20%, rgba(16, 185, 129, 0.16), rgba(16, 185, 129, 0) 62%),
+        var(--panel-bg);
+}
+
+.hero-number {
+    font-family: 'Inter Tight', 'Inter', sans-serif;
+    font-size: clamp(84px, 29vw, 124px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+    font-variant-numeric: tabular-nums;
+    color: #2fe0a2;
+    margin-top: 2px;
+    filter: drop-shadow(0 8px 34px rgba(16, 185, 129, 0.28));
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .hero-number:not(.empty) {
+        background: linear-gradient(180deg, #6ff2c0 0%, #10b981 68%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+}
+
+/* Estado inicial: nenhum número sorteado ainda */
+.hero-number.empty {
+    font-size: clamp(48px, 14vw, 60px);
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    color: rgba(147, 164, 186, 0.4);
+    filter: none;
+    padding: 18px 0 12px;
+}
+
+.hero-meta {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--muted-color);
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   6. LINHA DO NÚMERO MANUAL
+   -------------------------------------------------------------------------- */
+.manual-row {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.manual-input {
+    width: 86px;
+    flex: 0 0 auto;
+    height: 54px;
+    text-align: center;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    color: var(--text-color);
+    font-family: 'Inter Tight', 'Inter', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    padding: 0;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.manual-input:focus {
+    border-color: rgba(16, 185, 129, 0.6);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+}
+
+.btn-manual {
+    flex: 1;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 16px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(16, 185, 129, 0.32);
+    color: #3ddba0;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.btn-manual svg {
+    width: 15px;
+    height: 15px;
+}
+
+.btn-manual:active {
+    background: rgba(16, 185, 129, 0.2);
+    transform: scale(0.985);
+}
+
+/* --------------------------------------------------------------------------
+   7. CARD DE AÇÃO — VERIFICAR CARTELA
+   -------------------------------------------------------------------------- */
+.action-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 18px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    text-align: left;
+}
+
+.action-card:active {
+    transform: scale(0.99);
+    background: var(--surface-2);
+}
+
+.action-card__icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    border-radius: 13px;
+    background: rgba(148, 163, 184, 0.1);
+    color: #cdd9e8;
+}
+
+.action-card__icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.action-card__text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.action-card__text strong {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.action-card__text small {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--muted-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.action-card__chev {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    color: var(--muted-color);
+    opacity: 0.6;
+}
+
+/* --------------------------------------------------------------------------
+   8. BLOCOS (HISTÓRICO / RODADAS)
+   -------------------------------------------------------------------------- */
+.block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 2px;
+}
+
+.block__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 2px;
+}
+
+.block__head h2 {
+    font-family: 'Inter Tight', 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-color);
+}
+
+.block__hint {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: rgba(147, 164, 186, 0.55);
+}
+
+/* --- Chips dos números sorteados --- */
+.history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+    gap: 7px;
+}
+
+/* Sem nenhum número sorteado a seção não fica "oca" */
+.history-grid:empty {
+    display: block;
+    padding: 20px 12px;
+    text-align: center;
+    border-radius: 16px;
+    border: 1px dashed var(--border-color);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: rgba(147, 164, 186, 0.7);
+}
+
+.history-grid:empty::before {
+    content: 'Nenhum número sorteado ainda';
+}
+
+.block:has(.history-grid:empty) .block__hint {
+    display: none;
+}
+
+.history-chip {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    min-height: 42px;
+    border-radius: 13px;
+    background: rgba(148, 163, 184, 0.07);
+    border: 1px solid var(--border-color);
+    color: #dee8f5;
+    font-size: 15px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 0.12s ease, background 0.2s ease;
+}
+
+.history-chip:active {
+    transform: scale(0.92);
+    background: rgba(148, 163, 184, 0.18);
+}
+
+/* O último número sorteado se destaca (a ordem do array é a ordem do sorteio) */
+.history-chip:last-child {
+    background: var(--primary-color);
+    border-color: rgba(16, 185, 129, 0.9);
+    color: #04160f;
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+}
+
+/* --- Botão fantasma (fechar rodada) --- */
+.btn-outline {
+    width: 100%;
+    height: 50px;
+    border-radius: 16px;
+    background: transparent;
+    border: 1px dashed var(--border-strong);
+    color: #c9d6e6;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.btn-outline:active {
+    background: rgba(148, 163, 184, 0.08);
+    transform: scale(0.99);
+}
+
+/* --- Lista de rodadas anteriores --- */
+.rounds-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rounds-empty {
+    font-size: 12.5px;
+    color: var(--muted-color);
+    padding: 2px;
+}
+
+#admin-closed-rounds>.closed-round-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(148, 163, 184, 0.05);
+    border: 1px solid var(--border-color);
+}
+
+.closed-round-item>div:first-child {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    line-height: 1.25;
+    min-width: 0;
+}
+
+.closed-round-item>div:first-child strong {
+    font-family: 'Inter Tight', 'Inter', sans-serif;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.005em;
+    overflow-wrap: anywhere;
+}
+
+.closed-round-item>div:first-child span {
+    flex: 0 0 auto;
+    font-size: 11px !important;
+    font-weight: 700;
+    color: var(--muted-color) !important;
+}
+
+.closed-round-item>div:last-child {
+    display: flex;
+    gap: 8px;
+}
+
+.closed-round-item .btn {
+    flex: 1;
+    padding: 9px 10px;
+    border-radius: 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: rgba(148, 163, 184, 0.09);
+    border: 1px solid var(--border-color);
+    color: #cfdaea;
+}
+
+.closed-round-item .btn:active {
+    background: rgba(148, 163, 184, 0.2);
+    transform: scale(0.98);
+}
+
+/* --------------------------------------------------------------------------
+   9. NOVA SÉRIE
+   -------------------------------------------------------------------------- */
+.btn-series {
+    width: 100%;
+    height: 50px;
+    border-radius: 16px;
+    background: rgba(240, 179, 87, 0.08);
+    border: 1px solid rgba(240, 179, 87, 0.26);
+    color: var(--warn);
+    font-size: 14px;
+    font-weight: 800;
+    margin-top: 4px;
+}
+
+.btn-series:active {
+    background: rgba(240, 179, 87, 0.16);
+    transform: scale(0.99);
+}
+
+/* --------------------------------------------------------------------------
+   10. AJUSTES (DETAILS)
+   -------------------------------------------------------------------------- */
+.settings {
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    background: rgba(148, 163, 184, 0.035);
+    padding: 0 14px;
+    margin-top: 2px;
+}
+
+.settings>summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 0;
+    cursor: pointer;
+    color: var(--muted-color);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.settings>summary::-webkit-details-marker {
+    display: none;
+}
+
+.settings>summary>span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.settings__gear {
+    width: 15px;
+    height: 15px;
+    opacity: 0.7;
+}
+
+.settings__chev {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.22s ease;
+    opacity: 0.7;
+}
+
+.settings[open] .settings__chev {
+    transform: rotate(180deg);
+}
+
+.settings__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 4px 0 14px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 14px;
+}
+
+.range-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.range-field {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 8px 12px;
+    border-radius: 14px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+}
+
+.range-field span {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-color);
+}
+
+.range-field input {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    outline: none;
+    padding: 0;
+    color: var(--text-color);
+    font-family: 'Inter Tight', 'Inter', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.btn-save {
+    flex: 0 0 auto;
+    padding: 0 18px;
+    border-radius: 14px;
+    background: var(--primary-color);
+    color: #04160f;
+    font-size: 13.5px;
+    font-weight: 800;
+    border: none;
+}
+
+.btn-save:active {
+    background: #0da271;
+    transform: scale(0.97);
+}
+
+.backup-row {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-ghost {
+    -webkit-appearance: none;
+    appearance: none;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex: 1;
+    height: 42px;
+    border-radius: 13px;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--muted-color);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-ghost:active {
+    background: rgba(148, 163, 184, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   11. BARRA DE AÇÃO FIXA (POLEGAR)
+   -------------------------------------------------------------------------- */
+.action-dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 60;
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    margin-top: auto;
+    background: rgba(10, 16, 32, 0.9);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border-top: 1px solid var(--border-color);
+}
+
+.btn-undo {
+    flex: 0 0 auto;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: rgba(148, 163, 184, 0.1);
+    border: 1px solid var(--border-color);
+    color: #dbe6f4;
+}
+
+.btn-undo svg {
+    width: 22px;
+    height: 22px;
+}
+
+.btn-undo:active {
+    background: rgba(148, 163, 184, 0.2);
+    transform: scale(0.94);
+}
+
+.btn-undo:disabled {
+    opacity: 0.3;
+    transform: none;
+}
+
+.btn-draw {
+    flex: 1;
+    height: 58px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #1ed39a 0%, #0ba376 100%);
+    color: #04160f;
+    font-family: 'Inter Tight', 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    box-shadow: 0 10px 26px rgba(16, 185, 129, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.btn-draw:active {
+    transform: scale(0.98);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.24);
+}
+
+.btn-draw:disabled {
+    background: rgba(148, 163, 184, 0.14);
+    color: rgba(244, 248, 253, 0.35);
+    box-shadow: none;
+    transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   12. MODAIS
+   -------------------------------------------------------------------------- */
+body.admin .modal-overlay {
+    padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+    align-items: center;
+    background-color: rgba(5, 9, 18, 0.74);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    overscroll-behavior: none;
+}
+
+body.admin .modal-content {
+    width: 100%;
+    max-width: 440px;
+    max-height: 100%;
+    padding: 18px;
+    border-radius: 22px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    color: var(--text-color);
+    overflow: hidden;
+}
+
+.modal__head {
+    flex: 0 0 auto;
+    margin-bottom: 12px;
+}
+
+.modal__head h3 {
+    font-family: 'Inter Tight', 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 0 0 4px;
+}
+
+.modal__head p {
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: var(--muted-color);
+    margin: 0;
+}
+
+body.admin .modal-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex: 0 0 auto;
+}
+
+body.admin .modal-buttons .btn {
+    flex: 1;
+    height: 46px;
+    padding: 0 12px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    font-weight: 800;
+    background: rgba(148, 163, 184, 0.1);
+    border: 1px solid var(--border-color);
+    color: #dbe6f4;
+}
+
+body.admin .modal-buttons .btn:active {
+    background: rgba(148, 163, 184, 0.2);
+    transform: scale(0.98);
+}
+
+body.admin .modal-buttons .btn-primary {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #04160f;
+    font-size: 13.5px;
+    padding: 0 12px;
+}
+
+body.admin .modal-buttons .btn-danger {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+}
+
+/* Modais gerados via JS (avisos / confirmações) */
+body.admin #modal-content-container h3 {
+    font-family: 'Inter Tight', 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--text-color);
+}
+
+body.admin #modal-content-container p {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--muted-color) !important;
+}
+
+body.admin #modal-content-container input {
+    font-size: 16px !important;
+    background-color: var(--bg-color) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    color: var(--text-color) !important;
+}
+
+/* --- Recorte da cartela --- */
+.crop-container {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 62dvh;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.crop-container img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* --- Grade de conferência (5x5) --- */
+.ocr-cartela-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    flex: 0 0 auto;
+    width: 100%;
+    margin: 2px auto;
+}
+
+.ocr-input-cell {
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 0;
+    text-align: center;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-color);
+    background: rgba(148, 163, 184, 0.07);
+    color: var(--text-color);
+    font-family: 'Inter Tight', 'Inter', sans-serif;
+    font-size: clamp(15px, 5.2vw, 21px);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+}
+
+.ocr-input-cell:focus {
+    border-color: rgba(16, 185, 129, 0.7);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+}
+
+.ocr-input-cell.matched {
+    background: var(--primary-color) !important;
+    border-color: rgba(16, 185, 129, 0.9) !important;
+    color: #04160f !important;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+}
+
+.ocr-loading {
+    flex: 0 0 auto;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #3ddba0;
+    padding: 10px 0;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 0.55;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.match-round-list {
+    flex: 1 1 auto;
+    min-height: 92px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 16px;
+    background: rgba(148, 163, 184, 0.06);
+    border: 1px solid var(--border-color);
+    text-align: left;
+}
+
+.match-round-title {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-color);
+    padding-bottom: 6px;
+    margin: 14px 0 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.match-round-title:first-child {
+    margin-top: 0;
+}
+
+.match-number-chip {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    margin: 2px 3px 0 0;
+    border-radius: 9px;
+    border: 1px solid var(--border-color);
+    background: var(--panel-bg);
+    color: var(--muted-color);
+    font-size: 12.5px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.match-number-chip.matched {
+    background: var(--primary-color);
+    border-color: rgba(16, 185, 129, 0.9);
+    color: #04160f;
+}
+
+/* --------------------------------------------------------------------------
+   13. RESPONSIVIDADE
+   -------------------------------------------------------------------------- */
+
+/* Telas pequenas (iPhone SE, etc.) */
+@media (max-width: 380px) {
+    .app-main {
+        padding: 12px 12px 6px;
+        gap: 10px;
+    }
+
+    .hero-number {
+        font-size: clamp(74px, 26vw, 104px);
+    }
+
+    .round-input {
+        font-size: 22px;
+    }
+
+    .manual-input {
+        width: 74px;
+    }
+}
+
+/* Celular na horizontal: compacta a tela para o botão de sortear continuar visível */
+@media (orientation: landscape) and (max-height: 560px) {
+    .app-main {
+        gap: 8px;
+        padding-top: 8px;
+    }
+
+    .card--hero {
+        padding: 10px 16px 12px;
+    }
+
+    .hero-number {
+        font-size: clamp(56px, 17vh, 88px);
+    }
+
+    .appbar {
+        padding-top: calc(4px + env(safe-area-inset-top));
+    }
+
+    .action-dock {
+        padding-top: 8px;
+        padding-bottom: calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .btn-draw,
+    .btn-undo {
+        height: 50px;
+    }
+
+    .btn-undo {
+        width: 50px;
+    }
+}
+
+/* Tablet / desktop: mantém a coluna de app, centralizada */
+@media (min-width: 560px) {
+    .app-shell {
+        max-width: 440px;
+    }
+
+    .appbar {
+        max-width: 440px;
+    }
+
+    .app-main {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .action-dock {
+        max-width: 440px;
+        margin-left: auto;
+        margin-right: auto;
+        width: 100%;
+        border-left: 1px solid var(--border-color);
+        border-right: 1px solid var(--border-color);
+        border-radius: 20px 20px 0 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
